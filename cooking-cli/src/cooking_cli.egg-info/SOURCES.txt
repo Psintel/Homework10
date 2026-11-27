@@ -1,0 +1,15 @@
+pyproject.toml
+src/analyzers/__init__.py
+src/analyzers/analyzer.py
+src/cooking_cli.egg-info/PKG-INFO
+src/cooking_cli.egg-info/SOURCES.txt
+src/cooking_cli.egg-info/dependency_links.txt
+src/cooking_cli.egg-info/entry_points.txt
+src/cooking_cli.egg-info/top_level.txt
+src/decorators/__init__.py
+src/decorators/tools.py
+src/factories/__init__.py
+src/factories/transformers.py
+src/pipeline/__init__.py
+src/pipeline/processor.py
+tests/test_pipeline.py

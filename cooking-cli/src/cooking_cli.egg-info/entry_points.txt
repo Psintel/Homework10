@@ -1,0 +1,2 @@
+[console_scripts]
+cooking-cli = cookingcli.__main__:main
