@@ -34,3 +34,39 @@
 [2026-11-28 00:21:37] [INFO] Обработка завершена, результат: 5 строк
 [2026-11-28 00:21:37] [INFO] Сохранено в файл: data/output.txt
 [2026-11-28 00:21:37] [INFO] Завершение работы
+[2026-11-28 00:32:19] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-28 00:32:19] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=process, verbose=False, thickness=5.0, sauce=soy, temperature=180
+[2026-11-28 00:32:19] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-28 00:32:19] [INFO] Применены операции: ['slice_ingredient', 'marinade_ingredient', 'heat_ingredient']
+[2026-11-28 00:32:19] [INFO] Обработка завершена, результат: 8 строк
+[2026-11-28 00:32:19] [INFO] Сохранено в файл: data/output.txt
+[2026-11-28 00:32:19] [INFO] Завершение работы
+[2026-11-28 00:32:19] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-28 00:32:19] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=process, verbose=False, thickness=None, sauce=None, temperature=None
+[2026-11-28 00:32:19] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-28 00:32:19] [WARNING] Фильтры не заданы, данные возвращены без изменений
+[2026-11-28 00:32:19] [INFO] Обработка завершена, результат: 8 строк
+[2026-11-28 00:32:19] [INFO] Сохранено в файл: data/output.txt
+[2026-11-28 00:32:19] [INFO] Завершение работы
+[2026-11-28 00:32:19] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-28 00:32:19] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=analyze, verbose=True, thickness=3.0, sauce=None, temperature=None
+[2026-11-28 00:32:19] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-28 00:32:19] [INFO] Применена операция: slice_ingredient
+[2026-11-28 00:32:19] [INFO] Анализ завершён, размер: 8
+[2026-11-28 00:32:19] [INFO] Обработка завершена, результат: 8 строк
+[2026-11-28 00:32:19] [INFO] Сохранено в файл: data/output.txt
+[2026-11-28 00:32:19] [INFO] Завершение работы
+[2026-11-28 00:32:19] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-28 00:32:19] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=stats, verbose=False, thickness=None, sauce=None, temperature=None
+[2026-11-28 00:32:19] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-28 00:32:19] [INFO] Статистика посчитана: всего=8, уникальных=8
+[2026-11-28 00:32:19] [INFO] Обработка завершена, результат: 5 строк
+[2026-11-28 00:32:19] [INFO] Сохранено в файл: data/output.txt
+[2026-11-28 00:32:19] [INFO] Завершение работы
+[2026-11-28 00:32:19] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-28 00:32:19] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=stats, verbose=False, thickness=None, sauce=None, temperature=None
+[2026-11-28 00:32:19] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-28 00:32:19] [INFO] Статистика посчитана: всего=8, уникальных=8
+[2026-11-28 00:32:19] [INFO] Обработка завершена, результат: 5 строк
+[2026-11-28 00:32:19] [INFO] Сохранено в файл: data/output.txt
+[2026-11-28 00:32:19] [INFO] Завершение работы
