@@ -1,0 +1,8 @@
+chicken
+beef
+potato
+carrot
+onion
+tomato
+garlic
+pepper
