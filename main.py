@@ -1,6 +1,6 @@
 from OperationFactory import create_slicer, create_pipeline, create_heater, create_marinator
-from Decorators import count_calls, retry, log_calls
-from CookingPipeline import CookingPipeline
+from src.decorators.Decorators import count_calls, retry, log_calls
+from src.cookingcli.pipeline.CookingPipeline import CookingPipeline
 from Recipe import Recipe
 
 @log_calls
