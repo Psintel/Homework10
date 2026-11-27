@@ -1,7 +1,6 @@
 # cooking-cli
 
-[![tests](https://github.com/Psintel/Homework10/blob/main/.github/workflows/tests.yml/badge.svg)](https://github.com/Psintel/Homework10/blob/main/.github/workflows/tests.yml)
-
+[![tests](https://github.com/Psintel/Homework10/actions/workflows/tests.yml/badge.svg)](https://github.com/Psintel/Homework10/actions/workflows/tests.yml)
 
 CLI-утилита для обработки списка ингредиентов: нарезка, маринование и нагрев
 через фабрики-замыкания и конвейер операций (на базе ЛР № 8). Работает с
