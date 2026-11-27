@@ -1,68 +1,19 @@
-from OperationFactory import create_slicer, create_pipeline, create_heater, create_marinator
-from src.decorators.Decorators import count_calls, retry, log_calls
-from src.cookingcli.pipeline.CookingPipeline import CookingPipeline
-from Recipe import Recipe
+"""CLI-утилита cooking-cli: обработка ингредиентов из ЛР № 8.
 
-@log_calls
-def loop():
-    x = []
-    x.append(x)
-    return x
+Точка входа для запуска без установки: python main.py ...
+Вся логика CLI и обработки живёт в пакете cookingcli
+(cookingcli/__main__.py), здесь только подключение пути и вызов main().
+После `pip install -e .` утилита доступна как команда cooking-cli.
+"""
 
-@count_calls
-def count_next(x) -> None:
-    return x + 1
+import sys
+from pathlib import Path
 
-@retry(ValueError, times=3)
-def test():
-    test.calls += 1
-    print(f"Calling function №{test.calls}")
-    raise ValueError("Something's wrong")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-test.calls = 0
+from cookingcli.__main__ import main
 
-def main() -> None:
-    ingredient = "milk"
-
-    slice = create_slicer(5.3)
-    heat = create_heater(80)
-    marinade = create_marinator("Vinegar")
-
-    operations = [slice, heat, marinade]
-
-    pipeline = create_pipeline(operations)
-
-    print(pipeline(ingredient))
-
-    loop()
-
-    count_next(5)
-    count_next(count_next(7))
-
-    print(count_next.call_count)
-
-    try:
-        test()
-    except ValueError:
-        print("No more tries")
-
-    pipeline = CookingPipeline(operations)
-
-    print(len(pipeline))
-    for item in pipeline:
-        print(item.__name__)
-
-    ingredients = ["onion", "meat", "pepper"]
-
-    pipeline.process(ingredients)
-
-    recipe = Recipe(ingredients)
-
-    print(f"Third ingredient: {recipe[2]}")
-    print(len(recipe))
-    recipe.__call__(slice)
-    print(recipe.history())
-    print(recipe)
+__version__ = "1.0.0"
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
