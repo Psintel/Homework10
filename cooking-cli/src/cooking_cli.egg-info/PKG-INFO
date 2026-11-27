@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: cooking-cli
+Version: 1.0.0
+Summary: CLI-утилита для обработки ингредиентов (ЛР № 10, вариант Closure_3)
+License-Expression: MIT
+Requires-Python: >=3.10
