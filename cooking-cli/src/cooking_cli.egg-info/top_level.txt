@@ -1,4 +1,1 @@
-analyzers
-decorators
-factories
-pipeline
+cookingcli

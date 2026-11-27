@@ -6,7 +6,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import (
+from cookingcli import (
     CookingPipeline,
     Recipe,
     __version__,

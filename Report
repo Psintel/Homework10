@@ -1,0 +1,125 @@
+Отчёт по ЛР № 10 — cooking-cli
+1. Вариант и предметная область
+
+Вариант ЛР № 8: 13
+Предметная область: ингредиенты / рецепты.
+Тип данных на входе конвейера: list[str] — список строк-ингредиентов.
+
+2. Обоснование формата входных данных
+
+Данные варианта Closure_3 — плоский список строк (list[str]), поэтому выбран
+формат .txt (по ингредиенту на строку);
+3. Таблица аргументов CLI
+Аргумент	Короткий	Тип	    Обязательный	По умолчанию	Назначение
+--input	    -i	        str	    да	            —	            путь к входному файлу (.txt/.json)
+--output	-o	        str	    нет	            output.txt	    путь к выходному файлу
+--mode	    -m	        choices:
+                    process|
+                    analyze|stats	нет	        process	        режим работы
+--verbose	-v	        флаг	нет	            False	        подробный вывод шагов (@log_calls)
+--thickness	—	        float	нет	            None	        толщина нарезки, мм (create_slicer)
+--sauce	—	            str	    нет	            None	        соус для маринования (create_marinator)
+--temperature	—	    int	    нет	            None	        температура нагрева, °C (create_heater)
+--help	    -h	        —	    —	            —	            справка (argparse)
+
+
+* b572d91 docs: add README with usage examples and argument reference
+* e27c4a0 chore: add GitHub Actions workflow for unit tests
+*   3913c56 merge: feature/cli into main
+|\
+| * 9c22d17 chore: add sample input data and usage examples
+| * 667c8e7 feat: add CLI interface with argparse
+|/
+*   6fc1c6c merge: feature/refactoring into main
+|\
+| * a2e0e4e test: add unit tests for factories, decorators, analyzers and pipeline
+| * 227adfb refactor: split LR8 code into modular package
+|/
+* f1799d2 chore: initialize project with gitignore and license
+
+Всего 8 коммитов в формате Conventional Commits (+ финальный коммит
+docs: add report with negative scenarios and log samples, добавляющий сам
+этот отчёт). Две ветки feature/refactoring и feature/cli слиты в main
+через git merge --no-ff — история показывает ветвление.
+5. Запуск тестов: python -m unittest discover tests -v
+
+text
+
+test_call_applies_and_records_history (test_analyzers.TestRecipe.test_call_applies_and_records_history) ... ok
+test_empty_recipe (test_analyzers.TestRecipe.test_empty_recipe) ... ok
+test_len_and_getitem (test_analyzers.TestRecipe.test_len_and_getitem) ... ok
+...
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK
+
+Итого: 17 тестов, все зелёные (5 — factories, 4 — decorators,
+4 — analyzers, 4 — pipeline).
+6. Проверка негативных сценариев (все коды выхода)
+
+text
+
+### Сценарий 1: успех (ожидается 0)
+$ python main.py -i data/input.txt -o data/output.txt --mode process \
+    --thickness 5 --sauce soy --temperature 180
+exit=0
+
+### Сценарий 2: нет файла (ожидается 1)
+$ python main.py -i data/missing.txt
+Ошибка: Входной файл не найден: data/missing.txt
+exit=1
+
+### Сценарий 3: путь — папка (ожидается 1)
+$ python main.py -i data
+Ошибка: Путь указывает на папку, а не на файл: data
+exit=1
+
+### Сценарий 4: пустой файл (ожидается 0 + предупреждение)
+$ python main.py -i empty.txt -o empty_out.txt
+Предупреждение: входной файл пустой, работаю с пустыми данными
+Фильтры не заданы — возвращаю исходные данные
+exit=0
+
+### Сценарий 5: битый JSON (ожидается 3)
+$ python main.py -i broken.json
+Ошибка формата входного файла: Expecting property name enclosed in double
+quotes: line 1 column 2 (char 1)
+exit=3
+
+### Сценарий 6: нет прав на чтение (ожидается 1)
+$ python main.py -i secret.txt        # chmod 000
+Ошибка: нет прав на чтение файла: [Errno 13] Permission denied: 'secret.txt'
+exit=1
+
+### Сценарий 7: нет прав на запись (ожидается 2)
+$ python main.py -i data/input.txt -o /root-dir/out.txt --mode process
+Ошибка: нет прав на запись в файл: [Errno 13] Permission denied: '.../out.txt'
+exit=2
+
+Ни один штатный сценарий не выводит трейсбек Python.
+7. Пример содержимого
+app.log
+
+text
+
+[2026-11-27 16:16:02] [INFO] Запуск cooking-cli v1.0.0
+[2026-11-27 16:16:02] [INFO] Аргументы: input=data/input.txt, output=data/output.txt, mode=process, verbose=False, thickness=5.0, sauce=soy, temperature=180
+[2026-11-27 16:16:02] [INFO] Загружен файл: data/input.txt (8 ингредиентов)
+[2026-11-27 16:16:02] [INFO] Применены операции: ['slice_ingredient', 'marinade_ingredient', 'heat_ingredient']
+[2026-11-27 16:16:02] [INFO] Обработка завершена, результат: 8 строк
+[2026-11-27 16:16:02] [INFO] Сохранено в файл: data/output.txt
+[2026-11-27 16:16:02] [INFO] Завершение работы
+[2026-11-27 16:15:54] [ERROR] Нет прав на запись: [Errno 13] Permission denied: '/tmp/ro/out.txt'
+
+За каждый запуск в журнал попадает ≥ 6 осмысленных записей (запуск с версией,
+аргументы, загрузка данных, применённые операции, объём результата, сохранение,
+завершение; ошибки и предупреждения — с уровнями ERROR/WARNING).
+8. Дополнительно (бонусы)
+
+    Б1 (+0.5):
+    pyproject.toml + pip install -e . — утилита запускается
+    командой cooking-cli, пакет импортируется из любой папки.
+    Б6 (+0.5): GitHub Actions (
+    tests.yml) — тесты
+    запускаются автоматически при каждом push; бейдж в README.
