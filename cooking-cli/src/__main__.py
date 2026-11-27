@@ -27,6 +27,7 @@ def write_log(level: str, message: str) -> None:
     with log_path.open("a", encoding="utf-8") as log_file:
         log_file.write(line)
 
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Разбирает аргументы командной строки."""
     parser = argparse.ArgumentParser(
@@ -53,6 +54,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="путь к выходному файлу (по умолчанию: data/output.txt)",
     )
     parser.add_argument(
+        "-m", "--mode",
+        choices=["process", "analyze", "stats"],
+        default="process",
+        help="режим работы: process — конвейер, analyze — анализатор, "
+             "stats — статистика",
+    )
+    parser.add_argument(
+        "-v", "--verbose",
+        action="store_true",
+        help="подробный вывод: логирование каждого шага через @log_calls",
+    )
+    parser.add_argument(
         "--thickness",
         type=float,
         default=None,
@@ -71,6 +84,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="температура нагрева в °C (фабрика create_heater)",
     )
     return parser.parse_args(argv)
+
 
 def load_data(path: Path) -> list[str]:
     """Читает ингредиенты из файла .txt (по строке) или .json (список строк)."""
@@ -120,6 +134,62 @@ def build_operations(args: argparse.Namespace) -> list:
         operations = [log_calls(op) for op in operations]
     return operations
 
+
+def mode_process(data: list[str], args: argparse.Namespace) -> list[str]:
+    """Режим process: прогоняет данные через CookingPipeline."""
+    operations = build_operations(args)
+    if not operations:
+        print("Фильтры не заданы — возвращаю исходные данные")
+        write_log("WARNING", "Фильтры не заданы, данные возвращены без изменений")
+        return data
+    write_log("INFO", f"Применены операции: {[op.__name__ for op in operations]}")
+    return CookingPipeline(operations).process(data)
+
+
+def mode_analyze(data: list[str], args: argparse.Namespace) -> list[str]:
+    """Режим analyze: применяет операции через класс Recipe."""
+    operations = build_operations(args)
+    recipe = Recipe(list(data))
+    if not operations:
+        print("Фильтры не заданы — возвращаю исходные данные")
+        write_log("WARNING", "Фильтры не заданы, данные возвращены без изменений")
+    for operation in operations:
+        recipe(operation)
+        write_log("INFO", f"Применена операция: {operation.__name__}")
+    print(f"Размер рецепта: {len(recipe)}")
+    print("Первые ингредиенты:")
+    print(str(recipe), end="")
+    print("История операций:")
+    print(recipe.history(), end="")
+    write_log("INFO", f"Анализ завершён, размер: {len(recipe)}")
+    return [recipe[i] for i in range(len(recipe))]
+
+
+def mode_stats(data: list[str], args: argparse.Namespace) -> list[str]:
+    """Режим stats: сводная статистика по списку ингредиентов."""
+    total = len(data)
+    unique = len(set(data))
+    if total:
+        lengths = [len(item) for item in data]
+        shortest = min(data, key=len)
+        longest = max(data, key=len)
+        average = sum(lengths) / total
+    else:
+        shortest = longest = "-"
+        average = 0.0
+    lines = [
+        f"Всего ингредиентов: {total}",
+        f"Уникальных: {unique}",
+        f"Самый короткий: {shortest}",
+        f"Самый длинный: {longest}",
+        f"Средняя длина названия: {average:.1f}",
+    ]
+    for line in lines:
+        print(line)
+    write_log("INFO", f"Статистика посчитана: всего={total}, уникальных={unique}")
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     """Точка входа: связывает аргументы, файлы и режимы. Возвращает код выхода."""
     args = parse_args(argv)
@@ -158,6 +228,25 @@ def main(argv: list[str] | None = None) -> int:
     if not data:
         print("Предупреждение: входной файл пустой, работаю с пустыми данными")
         write_log("WARNING", "Входной файл пустой")
+
+    handlers = {
+        "process": mode_process,
+        "analyze": mode_analyze,
+        "stats": mode_stats,
+    }
+    result = handlers[args.mode](data, args)
+    write_log("INFO", f"Обработка завершена, результат: {len(result)} строк")
+
+    try:
+        save_data(output_path, result)
+    except PermissionError as exc:
+        print(f"Ошибка: нет прав на запись в файл: {exc}", file=sys.stderr)
+        write_log("ERROR", f"Нет прав на запись: {exc}")
+        return 2
+    except OSError as exc:
+        print(f"Ошибка записи в файл: {exc}", file=sys.stderr)
+        write_log("ERROR", f"Ошибка записи: {exc}")
+        return 2
 
     write_log("INFO", f"Сохранено в файл: {output_path}")
     write_log("INFO", "Завершение работы")
