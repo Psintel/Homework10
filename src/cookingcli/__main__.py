@@ -251,3 +251,4 @@ def main(argv: list[str] | None = None) -> int:
     write_log("INFO", f"Сохранено в файл: {output_path}")
     write_log("INFO", "Завершение работы")
     return 0
+

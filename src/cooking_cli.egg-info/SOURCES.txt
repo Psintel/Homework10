@@ -1,4 +1,5 @@
 LICENSE
+README.md
 pyproject.toml
 src/cooking_cli.egg-info/PKG-INFO
 src/cooking_cli.egg-info/SOURCES.txt
